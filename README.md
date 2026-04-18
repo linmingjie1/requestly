@@ -157,7 +157,41 @@ HTTP Interceptors
 This repository contains the source code for Browser extension and UI application which make up the core of Requestly.  
 Please follow the [Getting Started Guide](./getting-started.md) to get to know about the development process in this repository.
 
-Start working on individual modules:
+### Prerequisites
+
+- Node.js >= 18.18.0
+- npm >= 8.0.0
+
+### Local Development
+
+```bash
+# 1. Install dependencies
+cd app && npm install
+cd ../shared && npm install
+
+# 2. Start the app (auto builds shared, then starts vite + shared watch)
+cd app && npm start
+```
+
+The application will start at http://localhost:3000.
+
+### Deployment (PM2)
+
+```bash
+# Start
+pm2 start ecosystem.config.js
+
+# View logs
+pm2 logs @requestly/app
+
+# Stop
+pm2 stop @requestly/app
+
+# Restart
+pm2 restart @requestly/app
+```
+
+### Modules
 
 *   [Browser extension](./browser-extension)
 *   [UI application](./app)

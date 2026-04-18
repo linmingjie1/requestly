@@ -9,7 +9,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "run-s cleanup build-dist build-alias",
-    "watch": "npm run build && run-p 'build-dist -- --watch' 'build-alias -- --watch'",
+    "watch": "run-p 'build-dist -- --watch' 'build-alias -- --watch'",
     "//": "****Dont Use these directly****",
     "cleanup": "rimraf ./dist",
     "build-dist": "rollup -c --bundleConfigAsCjs",

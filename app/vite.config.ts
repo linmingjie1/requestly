@@ -94,8 +94,10 @@ const config = async ({ mode }) => {
       sourcemap: true,
     },
     server: {
+      host: true,
       open: false,
       port: 3000,
+      strictPort: true,
       fs: {
         allow: [".."],
       },

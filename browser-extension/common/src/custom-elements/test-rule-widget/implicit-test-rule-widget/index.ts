@@ -14,6 +14,7 @@ class RQImplicitTestRuleWidget extends RQTestRuleWidget {
   #widgetDisplayTimerId: NodeJS.Timeout | null;
   #widgetDisplayStartTime: number;
   #widgetDisplayRemainingTime = IMPLICIT_WIDGET_DISPLAY_TIME;
+  #isManuallyClosed = false;
 
   connectedCallback() {
     super.connectedCallback();
@@ -77,6 +78,7 @@ class RQImplicitTestRuleWidget extends RQTestRuleWidget {
     });
 
     this.shadowRoot.getElementById("close-button").addEventListener("click", () => {
+      this.#isManuallyClosed = true;
       this.hide();
     });
 
@@ -84,6 +86,7 @@ class RQImplicitTestRuleWidget extends RQTestRuleWidget {
   }
 
   show() {
+    if (this.#isManuallyClosed) return;
     clearTimeout(this.#widgetDisplayTimerId);
     super.show();
     this.#widgetDisplayStartTime = Date.now();

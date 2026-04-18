@@ -4,6 +4,7 @@ node_modules/
 *.log
 *.sublime-workspace
 .vscode
+.claude
 .sass-cache/
 .DS_Store
 dist
